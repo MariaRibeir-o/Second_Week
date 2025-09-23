@@ -20,7 +20,7 @@ class MyThread extends Thread {
     }
 }
 MyThread t = new MyThread();
-t.start();
+t.start();```
 
 ---
 
@@ -38,7 +38,7 @@ class Task implements Runnable {
 }
 
 Thread t = new Thread(new Task());
-t.start();
+t.start();```
 
 ---
 
@@ -55,7 +55,7 @@ t1.start();
 t2.start();
 t1.join(); // wait for t1
 t2.join(); // wait for t2
-System.out.println("Both threads completed");
+System.out.println("Both threads completed");```
 
 ---
 
@@ -75,7 +75,7 @@ class Track implements Observer {
 
 Observable car = new Car();
 Track track = new Track();
-car.addObserver(track);
+car.addObserver(track);```
 
 ---
 
@@ -88,7 +88,7 @@ car.addObserver(track);
 ```java
 SwingUtilities.invokeLater(() -> {
     // update GUI here
-});
+});```
 
 ---
 
