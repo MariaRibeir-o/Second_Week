@@ -20,7 +20,7 @@ class MyThread extends Thread {
     }
 }
 MyThread t = new MyThread();
-t.start();```
+t.start();´´´
 
 ---
 
