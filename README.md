@@ -13,14 +13,14 @@ This document summarizes fundamental concepts of **Java concurrency**, including
   2. Implement the `Runnable` interface.
 
 **Example (Thread):**
-```java
+
 class MyThread extends Thread {
     public void run() {
         System.out.println("Running in a thread");
     }
 }
 MyThread t = new MyThread();
-t.start();´´´
+t.start();
 
 ---
 
@@ -30,7 +30,7 @@ t.start();´´´
 - Preferred when your class cannot extend `Thread`.
 
 **Example (Runnable):**
-```java
+
 class Task implements Runnable {
     public void run() {
         System.out.println("Task running in a thread");
@@ -38,7 +38,7 @@ class Task implements Runnable {
 }
 
 Thread t = new Thread(new Task());
-t.start();```
+t.start();
 
 ---
 
@@ -48,14 +48,14 @@ t.start();```
 - Useful for sequential dependencies between threads.
 
 **Example:**
-```java
+
 Thread t1 = new Thread(new Task());
 Thread t2 = new Thread(new Task());
 t1.start();
 t2.start();
 t1.join(); // wait for t1
 t2.join(); // wait for t2
-System.out.println("Both threads completed");```
+System.out.println("Both threads completed");
 
 ---
 
@@ -66,7 +66,7 @@ System.out.println("Both threads completed");```
 - Useful for decoupling **state changes from UI updates**.
 
 **Example:**
-```java
+
 class Track implements Observer {
     public void update(Observable o, Object arg) {
         System.out.println("State changed in observable");
@@ -75,7 +75,7 @@ class Track implements Observer {
 
 Observable car = new Car();
 Track track = new Track();
-car.addObserver(track);```
+car.addObserver(track);
 
 ---
 
@@ -85,10 +85,10 @@ car.addObserver(track);```
 - Use `synchronized` blocks or concurrency utilities for shared resources.  
 - Use `Runnable` over `Thread` when inheritance is required.  
 - For GUI updates in Swing, always use:
-```java
+
 SwingUtilities.invokeLater(() -> {
     // update GUI here
-});```
+});
 
 ---
 
