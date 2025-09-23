@@ -1,3 +1,4 @@
+package threads_basics;
 import java.time.Duration;
 import java.util.concurrent.ThreadLocalRandom;
 
